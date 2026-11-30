@@ -1,5 +1,13 @@
 # OAK-Kamera: Arbeitsregeln
 
+- Nutzerauftrag30.11.2026: feste PRO-v1-Boards befestigt, bedruckte Fläche
+  laut Nutzer3mm über Tischplatte. Regulärer OAK-Suchpfad verwendet die
+  getrennte Hardwaredefinition `hardware_charuco_pro_v1.yaml` im Zellrepo:
+  DICT_5X5_250,10x7Felder50mm/Marker36mm, IDs0–34 und50–84.
+  Kamera-zu-Board-Posen von noch ausstehender Board-zu-Basis-Übertragung
+  unterscheiden. Historische Basiswerte nicht als neue Boardframe-Werte
+  exportieren. Native Optik und vorhandene Schwellwerte erhalten.
+
 - Nutzerauftrag 26.11.2026. Im vorhandenen Fotodienst die statischen Modi
   `depth_hdr` (vier Stereo-Einstellungen mit je vier Frames, davon eine mit
   100 % IR-Punktprojektor) und `hdr_hq` (sechs native RGB-Frames je drei
