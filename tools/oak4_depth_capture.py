@@ -90,25 +90,30 @@ def projector(device, intensity):
         raise RuntimeError(f'Projector command {intensity:.0%} was rejected')
 
 
-def acquire_hdr(device, controls, queue, report, size=SIZE, projection_for_frame=projection):
-    def pairs(timeout):
-        deadline = time.monotonic() + timeout
-        while time.monotonic() < deadline:
-            group = queue.tryGet()
-            if group is None:
-                time.sleep(.003)
-                continue
-            left, right, depth = group['left'], group['right'], group['depth']
-            times = [frame.getTimestampDevice().total_seconds() for frame in (left, right, depth)]
-            if (max(times) - min(times) > .012 or abs(times[1] - times[2]) > .002
-                    or right.getSequenceNum() != depth.getSequenceNum()):
-                raise RuntimeError('Depth and stereo input frame times do not agree')
-            yield left, right, depth
+def stereo_groups(queue, timeout, rejected):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        group = queue.tryGet()
+        if group is None:
+            time.sleep(.003)
+            continue
+        left, right, depth = group['left'], group['right'], group['depth']
+        times = [frame.getTimestampDevice().total_seconds() for frame in (left, right, depth)]
+        sequences = [frame.getSequenceNum() for frame in (left, right, depth)]
+        if (max(times) - min(times) > .012 or abs(times[1] - times[2]) > .002
+                or sequences[1] != sequences[2]):
+            rejected['count'] += 1
+            rejected['last'] = dict(timestamp_device_s=times, sequences=sequences)
+            continue
+        yield left, right, depth
 
+
+def acquire_hdr(device, controls, queue, report, size=SIZE, projection_for_frame=projection):
+    rejected = report['rejected_stereo_groups'] = dict(count=0, last=None)
     projector(device, 0.)
     recent, last_sequence = [], -1
     started = time.monotonic()
-    for left, right, _ in pairs(6):
+    for left, right, _ in stereo_groups(queue, 6, rejected):
         metering = [frame_info(frame) for frame in (left, right)]
         recent.append([row['exposure_us'] * row['reported_iso'] for row in metering])
         recent = recent[-5:]
@@ -118,7 +123,7 @@ def acquire_hdr(device, controls, queue, report, size=SIZE, projection_for_frame
         if values.min() > 0 and np.all(values.max(axis=0) <= 1.10 * values.min(axis=0)):
             break
     else:
-        raise TimeoutError('Mono auto-exposure did not stabilize')
+        raise TimeoutError(f"Mono auto-exposure did not stabilize; rejected stereo groups: {rejected['count']}")
     report['mono_metering'] = metering
     report['timing_s']['metering'] = time.monotonic() - started
     metered = int(np.rint(np.median(values) / HDR_ISO))
@@ -141,7 +146,7 @@ def acquire_hdr(device, controls, queue, report, size=SIZE, projection_for_frame
                 target.send(control)
             after = dai.Clock.now()
         frames, samples = [], []
-        for left, right, depth in pairs(6):
+        for left, right, depth in stereo_groups(queue, 6, rejected):
             if any(frame.getTimestamp() <= after for frame in (left, right)):
                 continue
             mono = [frame_info(frame) for frame in (left, right)]
@@ -172,7 +177,8 @@ def acquire_hdr(device, controls, queue, report, size=SIZE, projection_for_frame
             if len(frames) == 4:
                 break
         else:
-            raise TimeoutError(f'{name}: only {len(frames)}/4 frames with confirmed stereo settings')
+            raise TimeoutError(f"{name}: only {len(frames)}/4 frames with confirmed stereo settings; "
+                               f"rejected stereo groups: {rejected['count']}")
         batches.append(np.stack(frames))
         report['frames'].extend(sample['depth'] for sample in samples)
         report['brackets'].append(dict(name=name, requested_exposure_us=exposure,

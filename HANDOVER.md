@@ -1,5 +1,103 @@
 # OAK4-Einrichtung und Live-/Grenztests
 
+## Einzelne unpassende Stereo-HDR-Gruppe, 01.12.2026
+
+Beim Kartonlauf um 12:14 AWST brach `rgbd_hq` schon während der
+Belichtungsmessung ab. Eine Gruppe aus linkem, rechtem und Tiefenbild
+bestand die gemeinsame Prüfung von Gerätezeit und Frame-Nummer nicht.
+Die vorherige Fehlermeldung protokollierte keine Einzelwerte. Der gleiche
+Fehler findet sich im Archiv vom 30.11. um 16:01 AWST.
+
+Stereo-HDR verwirft solche Gruppen in `depth_hdr` und `rgbd_hq` innerhalb
+der bestehenden Frist von sechs Sekunden je Abschnitt. Zulässig bleiben
+höchstens 12 ms Gruppenspanne, 2 ms zwischen rechtem Bild und Tiefe und
+eine identische Frame-Nummer für diese beiden Bilder. Anzahl und Metadaten
+der zuletzt verworfenen Gruppe sind nun auch bei einem Abbruch verfügbar.
+52 Offline-Tests bestanden, einschließlich Fortsetzung nach verworfenen
+Gruppen und Abbruch bei Ablauf der Frist. Der Kamera-Einzelcheck um
+12:18 AWST über denselben Karton-Hook ergab 16 Tiefen- und 18 Farbbilder.
+In diesem Check wurde keine Gruppe verworfen. OAK4-Lease wieder frei.
+[Aufnahmebeleg](../../setup/tasks/carton-rgbd-retry-20261201/camera-check/metadata.json).
+
+## Rechte Boardlage nach Vollflächenverklebung erneuert, 30.11.2026
+
+Nutzer löste das rechte Board ab und verklebte es vollflächig neu. Vorige
+rechte Boardlage und beide externen Sitzungen widerrufen. Neue automatische
+Wrist-Reihe mit41Bildern/33Fit/8Prüfung abgeschlossen, feste aktuelle Optik
+beibehalten; Boardfit besteht0,245410px/1,636718mm/0,211256°. Neue rechte
+Boardzuordnung registriert, linke und physische Basisrelationen unverändert.
+
+OAK4-Suche mit passender107-/8K-Optik:35Marker/1,88224px. Nach neuer
+Boardregistrierung aus unveränderten nativen Markerecken mit aktuellen
+Quellenhashes erneut berechnet und regulär validiert. Ein voriger Lauf
+mit bereits überholtem Basisdateihash wurde korrekt verworfen. Keine
+alten Basis-Poseableitungen übernommen; ursprüngliche Aufnahmezeiten
+erhalten. OAK4-Sitzung gültig30.11.15:50:08–01.12.03:50:08AWST.
+USB-OAK frisch112/4056x3040 aufgenommen:35Marker/0,785702px,
+gültig30.11.15:52:46–01.12.03:52:46AWST. Beide regulären Validatoren
+bestanden; bestehende2px-Grenze, Intrinsics und Kameradaten unverändert.
+
+Nachweise `setup/calibration/pro_board_right_rebond_20261130/`, endgültiger
+Library-Lauf `pro-boards-right-rebond-oak-20261130-02`. Kameras und Leases
+freigegeben. Keine Schutzänderung oder weiterer Dienstneustart. Frühere
+Sitzungsfristen der folgenden Abschnitte sind historische Nachweise.
+
+## Frische PRO-Registrierung: USB erfolgreich, OAK4 offen, 30.11.2026
+
+Neue PRO-Boardbezüge nach abgeschlossener automatischer Wrist-Reihe im
+Zellrepo als `registered` übernommen. Akzeptierte physische Basisrelationen
+bleiben bestehen. Rechtes Wrist-Optikprofil separat erfolgreich neu geprüft;
+gemeinsame Runtime-Aktivierung nach konkreter Nutzerfreigabe am30.11.
+15:13AWST abgeschlossen. Nur Optikjoint/Modellsignatur geändert, Kollisions-
+körper und Schutzparameter identisch; Schutz RUNNING, keine aktiven Fahrziele.
+
+USB-OAK: frischer regulärer Fit mit35Markern/0,885387px Prüf-RMS,
+Fokus112/4056x3040/ID18443010314F3B1300. Gemeinsame USB-Sitzung gültig
+30.11.14:58:31 bis01.12.02:58:31 AWST, Quellen und Frist erneut validiert.
+OAK4:35Marker erkannt, natives Standardbild Fokus107 mit2,738623px und
+Suchbild desselben gültigen Fokusprofils mit2,271838px; ISO400-Bild mit
+kürzerer Belichtung weiterhin2,298977px. Bestehende2px-Grenze unverändert;
+keine OAK4-Sitzung veröffentlicht. Linkes Board besteht mit1,261211px,
+ersetzt jedoch nicht die rechte Referenz. Ursache offen, Optik-/Bildmodell
+gezielt weiterprüfen. Diagnose mit inneren ChArUco-Ecken und Homographie
+ist keine Freigabe und kein Ersatz für die reguläre Marker-Prüfung.
+
+Nachweise `setup/calibration/pro_boards_20261130/` und Library-Läufe
+`pro-boards-oak-20261130-01`, `pro-boards-usb-20261130-01`.
+Keine Detektor-/Optik-/Schwellwertänderungen, Firmwareänderung, Roboterfahrt
+oder N100-Schutzänderung. Aufnahmen geschlossen und Kamera-Leases freigegeben.
+
+## OAK-Registrierung nach automatischer Wrist-Boardanbindung, 30.11.2026
+
+Nutzer möchte zuerst das bewährte automatische Gerüst mit Armfahrten um die
+neuen festen Boards nutzen. OAK-Registrierung ausdrücklich danach. Nutzer
+weist darauf hin, dass sich die OAK4 übers Wochenende/thermisch gesetzt haben
+könnte; kein unabhängig gemessener Versatz. Die alte OAK-Pose wird deshalb
+nicht als verlässlicher Anker für die Boardübertragung benutzt. Neuer
+Wrist-Boardlagenfit im Zellrepo hält Intrinsics/Hand-Auge fest und benutzt
+keine externe Kamerapose. Keine OAK-Optik-/Profiländerung oder neue Aufnahme
+durch diese Softwarevorbereitung. Details im Zellrepo
+`docs/automatic_pro_board_reference.md`.
+
+## Befestigte PRO-Tischboards, regulärer Suchpfad, 30.11.2026
+
+Nutzer bestätigt beide neuen Boards befestigt, bedruckte Oberfläche3mm über
+Tischplatte. `config/oak4_charuco_search.json` friert jetzt die eigene Quelle
+`src/multi_arm_manipulation_UWA/uwa_cell_description/config/hardware_charuco_pro_v1.yaml`
+ein: DICT_5X5_250,10x7Felder50mm, Marker36mm, links0–34/rechts50–84.
+Neue Basisdatei `pro_boards_20261130/base_bindings.json` enthält bis zur
+Frameübertragung keine Altmatrizen. Suchdienst darf Kamera-zu-Board-Fits
+berechnen; daraus keine fertige Roboteranbindung ableiten.
+
+110 gezielte Offline-Tests im gemeinsamen Nachlauf bestanden. Regulärer
+Detektor am gespeicherten nativen12:18-Fotosatz: je35Marker/54Ecken pro Board
+und Kamera. Prüf-RMS OAK4 links1,769/rechts2,225px, USB links0,461/rechts1,054px.
+OAK4 rechts bleibt oberhalb2px; bei anschließender Registrierung gezielt
+prüfen. Keine Schwellwert-/Optikänderung oder Kamera-/Roboteraktion dafür.
+Nachweis `setup/tasks/pro-board-runtime-20261130/`, Ablauf im Zellrepo
+`docs/pro_board_commissioning.md`. Neue Board-zu-Basis-Anbindung und
+Veröffentlichung beider12h-Referenzen noch ausstehend.
+
 ## Program-Library-Profil `rgbd_hq`, 26.11.2026
 
 Gemeinsame statische Qualitätsaufnahme im bestehenden Fotodienst für

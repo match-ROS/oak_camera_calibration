@@ -129,7 +129,7 @@ def capture_hdr(queue, control, output, projection, focus, previous, frames_per_
 
 
 def capture_quality(device, args, queue, rgb_control, mono_controls, report):
-    stereo = dict(frames=[], timing_s={})
+    stereo = report['depth_hdr'] = dict(frames=[], timing_s={})
     def aligned_projection(frame):
         result = depth_projection(frame, coordinate_frame=RGB_FRAME)
         if (result['reference_camera_socket'] != str(dai.CameraBoardSocket.CAM_A)
@@ -147,7 +147,6 @@ def capture_quality(device, args, queue, rgb_control, mono_controls, report):
     report['projection'] = dict(K=k, depth_K=k, size=list(SIZE), D=[0.] * 5,
         source='actual undistorted RGB and ImageAlign frame transformations',
         coordinate_frame=RGB_FRAME)
-    report['depth_hdr'] = stereo
     images, _, report['hdr'] = capture_hdr(queue, rgb_control, args.output, report['projection'],
                                           args.focus, (-1, -1), frames_per_exposure=args.frames)
     return raw, images
