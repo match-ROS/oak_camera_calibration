@@ -1,5 +1,29 @@
 # OAK4-Einrichtung und Live-/Grenztests
 
+## Neue OAK4-Montage, 01.12.2026
+
+Der Nutzer hat die Ethernet-OAK4 vom Stativ an einen neuen Montageort versetzt.
+Die frühere OAK4-Sitzung ist aus dem aktiven Pfad herausgenommen und im
+Montageordner gesichert. Das aktuelle Standardbild um 18:11 AWST bei Fokus 107
+zeigt den Arbeitsbereich mittig, das rechte Board am oberen Bildrand
+angeschnitten (20/35 Marker), das linke Board vollständig im Bild mit einer
+durch den Arm verdeckten Ecke (34/35 Marker). Empfehlung aus der Projektion:
+Blick rund 11° zum oberen Board kippen.
+[Arbeitsprotokoll](../../work/oak4-remount-20261201.md).
+
+Kontrollaufnahme nach dem Kippen um 18:15 AWST: rechtes Board vollständig
+mit Rand und 35/35 Markern, Karton und beide Greifer im Bild. Ausrichtung
+zum Festziehen geeignet. Standardbild mit hartem Schatten und vorläufigem
+Prüf-RMS von 2,59 px.
+
+Nach Nutzerbestätigung der festen Halterung wurde die rechte Tischreferenz
+für die Ethernet-OAK4 neu bestimmt. Der Standardfit lag bei 2,92 px, die
+reguläre ChArUco-Suche bestand bei Fokus 107 mit 35 Markern und 1,9335 px
+Prüf-RMS. Gemeinsame Sitzung von 01.12. 18:17:46 bis 02.12. 06:17:46 AWST.
+Aktive Sitzung und Pose-Hash geprüft, USB-Sitzung unverändert. Foto-Lease
+und Workflow freigegeben.
+[Kalibriernachweis](../../setup/calibration/oak4_remount_20261201/final-calibration/progress.json).
+
 ## Einzelne unpassende Stereo-HDR-Gruppe, 01.12.2026
 
 Beim Kartonlauf um 12:14 AWST brach `rgbd_hq` schon während der
