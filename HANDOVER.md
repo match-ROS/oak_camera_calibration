@@ -2,6 +2,8 @@
 
 ## Live-Stereotiefe für das RViz-Distanzfeld, 09.12.2026
 
+- Die neue USB-Stereo-GUI nutzt den temporären Worker `usb_oak_stereo_calibration_worker.py` am N100. Beide Mono-Sensoren liefern native unrektifizierte Paare mit Belichtungsstarts aus demselben Gerätezähler. Snapshot-GUI und RViz teilen die vorhandene USB-Kamerasperre weiterhin. Realtest mit automatischer Belichtung bis 10 ms, 0,017 ms Paarversatz und anschließender Freigabe bestanden. [Anleitung](N100_USB_PHOTOS.md#unrektifizierte-stereo-paare-für-die-mono-kalibrierung)
+
 - Reale USB-A/B-Prüfung Standard gegen Mesh um 19:54 AWST. In gleichbleibender mobiler Boardstellung etwa +113 mm medianer Fehler bei beiden Profilen auf gemeinsamen Pixeln. Der absolute p90-Fehler wächst mit Mesh von 0,21 m auf 4,95 m. Am festen Board beträgt der Median +50 bzw. +51 mm. Mesh wurde nicht übernommen, USB-Lease nach beiden Aufnahmen wieder frei. [Messung](../../setup/logs/uwa-live-distance-field/20261209-mesh-ab/comparison.json)
 
 - Offline-A/B der Rektifizierung auf einem unrektifizierten USB-Stereopaar vom 26.11. Bei 468 identischen SIFT-Paaren sinkt der Median der vertikalen Restabweichung mit Werks-Verzeichnungsmodell von 0,47 auf 0,21 px. Eine neue unveränderte Boardstellung reicht für den metrischen Vergleich von Standard- und Mesh-Profil. [Archivpaar](../../setup/n100/ros-camera/captures/depth-holes-20261126-1548-passive/)

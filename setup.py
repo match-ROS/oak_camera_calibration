@@ -12,7 +12,9 @@ setup(
         ("share/" + package_name, ["package.xml"]),
         ("share/" + package_name + "/config", glob("config/*.yaml")),
         ("share/" + package_name + "/launch", glob("launch/*.launch.py")),
-        ("share/" + package_name + "/tools", ["tools/oak_live_depth_worker.py"]),
+        ("share/" + package_name + "/tools", [
+            "tools/oak_live_depth_worker.py", "tools/usb_oak_stereo_calibration_worker.py",
+        ]),
     ],
     install_requires=["setuptools"],
     zip_safe=True,

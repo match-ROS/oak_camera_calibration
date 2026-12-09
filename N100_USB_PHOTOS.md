@@ -38,6 +38,29 @@ Der USB-Link lief dabei mit USB 2.0. Nach beiden Bildern lief die Vorschau
 weiter, am Ende wurde die Freigabe der Kamera-Lease geprüft.
 [Messung](../../setup/calibration/mobile_volume_20261123/usb-stream-mg8zkgy2/summary.json)
 
+## Unrektifizierte Stereo-Paare für die Mono-Kalibrierung
+
+Auf ROSmini **UWA USB Stereo Calibration** über das Anwendungsmenü öffnen.
+Aus dem Workspace funktioniert derselbe Start über die Shell.
+
+```bash
+bash src/multi_arm_manipulation_UWA/scripts/usb_stereo_calibration.sh
+```
+
+- **Connect camera** zeigt die beiden Mono-Ansichten von CAM_B und CAM_C.
+  **Rotate previews 180°** passt die Darstellung an die kopfüber montierte
+  Kamera an. Die Bilder in den Aufnahmedateien behalten die Sensororientierung.
+- **Capture pair** oder Leertaste speichert ein frisches synchrones Paar.
+  Nach **Saved pair** das Board zur nächsten Position bewegen. Für einen Fit
+  mehrere Neigungen, Abstände und Bereiche des gemeinsamen Bildfelds erfassen.
+- **Open captures** öffnet den Sitzungsordner unter
+  `setup/calibration/usb-stereo/`. Jede Aufnahme ist ein Ordner `pair-NNNN`
+  mit `left.png`, `right.png` und `metadata.json`. Die PNGs enthalten native
+  unrektifizierte 1280 × 800 Graubilder. Die Metadaten enthalten Aufnahmezeiten,
+  Sequenzen und Versatz der Belichtungsstarts.
+- **Disconnect** und Fensterschließen geben die gemeinsame Kamerasperre am N100
+  frei. **Camera in use** zeigt eine laufende Sitzung wie das RViz-Distanzfeld an.
+
 ## Aufnahme
 
 Wiederverwendbares Werkzeug `tools/usb_oak_photo.py`, installiert auf N100
