@@ -1,5 +1,22 @@
 # OAK4-Einrichtung und Live-/Grenztests
 
+## Live-Stereotiefe für das RViz-Distanzfeld, 09.12.2026
+
+- Reale USB-A/B-Prüfung Standard gegen Mesh um 19:54 AWST. In gleichbleibender mobiler Boardstellung etwa +113 mm medianer Fehler bei beiden Profilen auf gemeinsamen Pixeln. Der absolute p90-Fehler wächst mit Mesh von 0,21 m auf 4,95 m. Am festen Board beträgt der Median +50 bzw. +51 mm. Mesh wurde nicht übernommen, USB-Lease nach beiden Aufnahmen wieder frei. [Messung](../../setup/logs/uwa-live-distance-field/20261209-mesh-ab/comparison.json)
+
+- Offline-A/B der Rektifizierung auf einem unrektifizierten USB-Stereopaar vom 26.11. Bei 468 identischen SIFT-Paaren sinkt der Median der vertikalen Restabweichung mit Werks-Verzeichnungsmodell von 0,47 auf 0,21 px. Eine neue unveränderte Boardstellung reicht für den metrischen Vergleich von Standard- und Mesh-Profil. [Archivpaar](../../setup/n100/ros-camera/captures/depth-holes-20261126-1548-passive/)
+
+- Seitlicher Vergleich um 19:25 AWST. Mobiles Board auf gleicher Tischhöhe rund 41 cm nach Welt+Y versetzt. Bei 1,450 m Referenztiefe +66 mm USB-Fehler und −0,91 px äquivalenter Disparitätsrest, gegenüber +116 mm und −1,51 px bei 1,469 m in der vorherigen Bildlage. Eine globale Ein-Pixel-Korrektur würde den Tiefenfehler je nach Bildlage unterschiedlich reduzieren. USB-Kamera wieder frei. [Positionsvergleich](../../setup/logs/uwa-live-distance-field/20261209-mobile-board-third/second-third-comparison.json)
+
+- Zweite mobile PRO-Stellung um 18:11 AWST auf Nutzerwunsch. 36 ChArUco-Ecken, zwölf Tiefenframes, +116 mm medianer Fehler bei 1,47 m Referenz-Z. Eine konstante Disparitätskorrektur um 1 px würde an dieser Position nur rund 75 mm erklären. Als folgender Vergleich ist ein seitlicher Versatz bei gleicher Tischhöhe und ähnlicher Tiefe vorgesehen. USB-Kamera wieder frei. [Auswertung](../../setup/logs/uwa-live-distance-field/20261209-mobile-board-second/usb-mobile-board-validation.json)
+
+- Mobile-PRO-Aufnahme um 17:55 AWST auf Nutzerwunsch. 31 Marker und 48 Ecken im USB-RGB, 12 Tiefenframes und ein Paar rektifizierte Mono-Bilder. Medianer Z-Fehler +37,19 mm bei Referenz-Z 1,036 m. Sparse Triangulation und dichte SDK-Tiefe ergeben an 20 gemeinsamen Markerecken jeweils etwa +39 mm. Fixes und mobiles Board entsprechen im aktuellen Profil einem Disparitätsrest von etwa −1 px. Beide Kameras wieder frei. [Nachweis](../../setup/logs/uwa-live-distance-field/20261209-mobile-board/usb-mobile-board-validation.json) · [Mono-Vergleich](../../setup/logs/uwa-live-distance-field/20261209-mobile-board/usb-mono-cross-check.json)
+
+- Zusatzauftrag: `--ir-intensity` steuert den Punktprojektor der eigenen Live-Sitzung, standardmäßig 0,35. Der Worker meldet die SDK-Quittung und setzt die Leistung beim Ende auf null. Ein gescheiterter Einschaltversuch lässt den Tiefenstream passiv weiterlaufen. 68 Tests und 22 Subtests bestanden. Die aktive Benutzersitzung belegt die Kameras, der neue Live-A/B-Vergleich ist ausstehend. [Arbeitsprotokoll](../../work/live-distance-field-20261209.md)
+
+- `oak_live_depth_worker.py` liefert passive rektifizierte Tiefe in `uint16`-Millimetern mit den Projektionsdaten des tatsächlichen Frames und seiner Extrinsik zur RGB-Optik. Auf ROSmini und über die bestehende SSH-Verbindung zum N100 nutzbar. Die Liveansicht verwendet die bestehenden Kamerasperren und schließt ihre Sitzungen beim Ende. [RViz-Bedienung](../multi_arm_manipulation_UWA/docs/rviz_digital_twin.md#live-distance-field-of-the-real-cell)
+- Beide Kameras erreichten im gemeinsamen Live-Lauf bei 640 × 400 rund 10 fps. Gültiger Tiefenanteil im Median 55 % an der Ethernet-OAK4 und 66 % an der USB-OAK-D Pro. Kamerafreigabe nach dem Schließen verifiziert. OAK-Suite mit 65 Tests und 22 Subtests bestanden. [Messung](../../setup/logs/uwa-live-distance-field/20261209-dual-rviz/summary.json)
+
 ## Neue OAK4-Montage, 01.12.2026
 
 Der Nutzer hat die Ethernet-OAK4 vom Stativ an einen neuen Montageort versetzt.
