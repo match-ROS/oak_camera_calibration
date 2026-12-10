@@ -1,5 +1,14 @@
 # OAK-Kamera: Arbeitsregeln
 
+- **Bevorzugter Tiefenpfad der USB-OAK-D Pro (Nutzerwunsch 10.12.2026).**
+  Bei neuen oder überarbeiteten Anwendungen OpenCV-Rektifizierung und
+  StereoSGBM auf ROSmini mit dem gerätespezifischen Stereo-Profil bevorzugen,
+  sofern Schnittstelle und Laufzeitbudget der Anwendung es erlauben.
+  Den im RViz-Distanzfeld geprüften Pfad wiederverwenden. Wenn der Host-Pfad
+  ungeeignet ist, stehen das OpenCV-Mesh mit Tiefenberechnung auf der Kamera
+  und der geräteeigene Tiefenpfad als Alternativen zur Verfügung.
+  [RViz-Start und Backend-Auswahl](../multi_arm_manipulation_UWA/docs/rviz_digital_twin.md)
+
 - Nutzerauftrag30.11.2026: feste PRO-v1-Boards befestigt, bedruckte Fläche
   laut Nutzer3mm über Tischplatte. Regulärer OAK-Suchpfad verwendet die
   getrennte Hardwaredefinition `hardware_charuco_pro_v1.yaml` im Zellrepo:
